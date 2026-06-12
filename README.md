@@ -1,3 +1,104 @@
+# Blade Component Library — Belajar Laravel 13
+
+Dokumentasi penggunaan komponen Blade yang tersedia di proyek ini.
+
+---
+
+## 1. `<x-alert>`
+
+Komponen notifikasi / pesan.
+
+**Props:**
+| Prop | Tipe | Default | Keterangan |
+|------|------|---------|------------|
+| `type` | string | `info` | `success`, `danger`, `warning`, `info` |
+| `message` | string | `''` | Teks pesan yang ditampilkan |
+
+**Contoh penggunaan:**
+```blade
+<x-alert type="success" message="Data berhasil disimpan!" />
+<x-alert type="danger" message="Terjadi kesalahan." />
+<x-alert type="warning" message="Periksa kembali data Anda." />
+<x-alert type="info" message="Informasi penting." />
+```
+
+---
+
+## 2. `<x-card>`
+
+Komponen card dengan slot title, body, dan footer opsional.
+
+**Slots:**
+| Slot | Keterangan |
+|------|------------|
+| `$slot` (default) | Isi body card |
+| `$title` | Header card (opsional) |
+| `$footer` | Footer card (opsional) |
+
+**Contoh penggunaan:**
+```blade
+<x-card>
+    Ini isi card biasa.
+</x-card>
+
+<x-card>
+    <x-slot name="title">Judul Card</x-slot>
+    Isi body card di sini.
+    <x-slot name="footer">Footer card</x-slot>
+</x-card>
+```
+
+---
+
+## 3. `<x-badge>`
+
+Komponen label/badge kecil.
+
+**Props:**
+| Prop | Tipe | Default | Keterangan |
+|------|------|---------|------------|
+| `color` | string | `primary` | Warna Bootstrap: `primary`, `success`, `danger`, `warning`, `info`, `secondary` |
+
+**Contoh penggunaan:**
+```blade
+<x-badge color="success">Selesai</x-badge>
+<x-badge color="warning">Dalam Proses</x-badge>
+<x-badge color="danger">Urgent</x-badge>
+```
+
+---
+
+## 4. `<x-button>`
+
+Komponen tombol Bootstrap.
+
+**Props:**
+| Prop | Tipe | Default | Keterangan |
+|------|------|---------|------------|
+| `variant` | string | `primary` | `primary`, `secondary`, `outline-primary`, `danger`, dll |
+| `type` | string | `button` | `button`, `submit`, `reset` |
+
+**Contoh penggunaan:**
+```blade
+<x-button variant="primary">Simpan</x-button>
+<x-button variant="outline-danger" type="button">Batal</x-button>
+<x-button variant="success" type="submit">Kirim</x-button>
+```
+
+---
+
+## 5. `<x-breadcrumb>`
+
+Komponen navigasi breadcrumb. Isi dengan tag `<li>` Bootstrap.
+
+**Contoh penggunaan:**
+```blade
+<x-breadcrumb>
+    <li class="breadcrumb-item"><a href="{{ route('home') }}">Beranda</a></li>
+    <li class="breadcrumb-item active">Portofolio</li>
+</x-breadcrumb>
+```
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
